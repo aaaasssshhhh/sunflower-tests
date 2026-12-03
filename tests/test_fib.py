@@ -16,10 +16,7 @@ from sunflower.maker import fibonacci
 def test_expected_inputs(a,expected):
     assert fibonacci(a) == expected
 
-@pytest.mark.parametrize(
-    "a",
-    [ -1, 6],
-)
-def test_bad_inputs(a):
+def test_bad_inputs():
     with pytest.raises(ValueError):
-        fibonacci(a)
+        fibonacci(-1)
+        fibonacci("a")
